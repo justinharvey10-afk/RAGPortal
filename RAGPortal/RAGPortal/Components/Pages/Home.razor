@@ -1,0 +1,35 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Chat</PageTitle>
+
+<div class="chat-container">
+    <h1>Chat</h1>
+    
+    <div class="conversation-container">
+        @foreach (var message in ChatService.GetConversation())
+        {
+            <div class="message @message.Role">
+                <strong>@(message.Role == "user" ? "You" : "Assistant"):</strong>
+                <p>@message.Content</p>
+            </div>
+        }
+    </div>
+
+    <div class="input-container">
+        <input 
+            type="text" 
+            @bind="userInput"
+            @bind:event="oninput"
+            @onkeypress="HandleKeyPress"
+            placeholder="Type your message..."
+            class="chat-input"
+        />
+        <button @onclick="SendMessage" class="send-button">Send</button>
+    </div>
+</div>
+
+
+
+
+
